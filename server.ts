@@ -2,7 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import express, { type NextFunction, type Request, type Response } from 'express';
-import { createApiApp } from './server/app.ts';
+import { createApiApp } from './api/index.ts';
 
 dotenv.config();
 

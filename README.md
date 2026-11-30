@@ -14,9 +14,7 @@ TrendBasket is a clean, responsive e-commerce web application built with React, 
 
 ```text
 api/
-  index.ts                # Vercel Serverless Function entry point exporting the Express API
-server/
-  app.ts                  # Shared Express API app (JWT auth, scrypt hashing, order endpoints)
+  index.ts                # Vercel Serverless Function & shared Express API (JWT auth, scrypt, orders)
 server.ts                 # Local Express + Vite dev/production server on port 3000
 vercel.json               # Vercel build settings, /api rewrite, and SPA fallback routing
 src/

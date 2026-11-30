@@ -1,0 +1,6 @@
+{
+  "name": "ShopEase",
+  "description": "ShopEase — A clean, modern React e-commerce storefront with category browsing, persistent shopping cart, and JWT authentication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

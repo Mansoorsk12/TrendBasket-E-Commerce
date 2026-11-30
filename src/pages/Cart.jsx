@@ -4,6 +4,7 @@ import CartItem from '../components/CartItem';
 import ProductVisual from '../components/ProductVisual';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { calculateShippingINR, formatINR } from '../utils/currency';
 
 export default function Cart() {
   const { user } = useAuth();
@@ -47,10 +48,10 @@ export default function Cart() {
 
   const isBuyNowMode = Boolean(buyNowItem);
   const buyNowSubtotal = buyNowItem
-    ? Number((Number(buyNowItem.price) * buyNowItem.quantity).toFixed(2))
+    ? Math.round(Number(buyNowItem.price) * buyNowItem.quantity)
     : 0;
-  const buyNowShipping = buyNowSubtotal === 0 || buyNowSubtotal >= 75 ? 0 : 6.99;
-  const buyNowTotal = Number((buyNowSubtotal + buyNowShipping).toFixed(2));
+  const buyNowShipping = calculateShippingINR(buyNowSubtotal);
+  const buyNowTotal = Math.round(buyNowSubtotal + buyNowShipping);
 
   function updateBuyNowQuantity(delta) {
     setBuyNowItem((prev) => {
@@ -140,21 +141,21 @@ export default function Cart() {
               </div>
               <div className="summary-row">
                 <span>Subtotal</span>
-                <span className="tabular-nums">${confirmedOrder.subtotal.toFixed(2)}</span>
+                <span className="tabular-nums">{formatINR(confirmedOrder.subtotal)}</span>
               </div>
               <div className="summary-row">
                 <span>Shipping</span>
                 <span className="tabular-nums">
                   {confirmedOrder.shipping === 0
                     ? 'Free'
-                    : `$${confirmedOrder.shipping.toFixed(2)}`}
+                    : formatINR(confirmedOrder.shipping)}
                 </span>
               </div>
             </div>
 
             <div className="summary-total">
               <span>Total Paid</span>
-              <span className="tabular-nums">${confirmedOrder.total.toFixed(2)}</span>
+              <span className="tabular-nums">{formatINR(confirmedOrder.total)}</span>
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 8 }}>
@@ -230,7 +231,7 @@ export default function Cart() {
                     {buyNowItem.name}
                   </Link>
                   <span className="cart-item-unit-price tabular-nums">
-                    ${Number(buyNowItem.price).toFixed(2)} each
+                    {formatINR(buyNowItem.price)} each
                   </span>
                 </div>
 
@@ -256,7 +257,7 @@ export default function Cart() {
                     </button>
                   </div>
 
-                  <div className="cart-item-subtotal tabular-nums">${buyNowSubtotal.toFixed(2)}</div>
+                  <div className="cart-item-subtotal tabular-nums">{formatINR(buyNowSubtotal)}</div>
 
                   <button
                     type="button"
@@ -290,7 +291,7 @@ export default function Cart() {
               <div className="summary-row">
                 <span>Subtotal</span>
                 <span className="tabular-nums">
-                  ${(isBuyNowMode ? buyNowSubtotal : cartSubtotal).toFixed(2)}
+                  {formatINR(isBuyNowMode ? buyNowSubtotal : cartSubtotal)}
                 </span>
               </div>
               <div className="summary-row">
@@ -298,7 +299,7 @@ export default function Cart() {
                 <span className="tabular-nums">
                   {(isBuyNowMode ? buyNowShipping : shippingCost) === 0
                     ? 'Free'
-                    : `$${(isBuyNowMode ? buyNowShipping : shippingCost).toFixed(2)}`}
+                    : formatINR(isBuyNowMode ? buyNowShipping : shippingCost)}
                 </span>
               </div>
             </div>
@@ -306,7 +307,7 @@ export default function Cart() {
             <div className="summary-total">
               <span>Total</span>
               <span className="tabular-nums">
-                ${(isBuyNowMode ? buyNowTotal : cartTotal).toFixed(2)}
+                {formatINR(isBuyNowMode ? buyNowTotal : cartTotal)}
               </span>
             </div>
 

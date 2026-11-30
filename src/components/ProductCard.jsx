@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import { formatINR } from '../utils/currency';
 import ProductVisual from './ProductVisual';
 
 export default function ProductCard({ product, index = 0 }) {
@@ -120,7 +121,7 @@ export default function ProductCard({ product, index = 0 }) {
 
         <div className="product-card-footer">
           <div className="product-price-row">
-            <span className="product-price tabular-nums">${product.price.toFixed(2)}</span>
+            <span className="product-price tabular-nums">{formatINR(product.price)}</span>
             <span className="product-stock tabular-nums">{product.stock} in stock</span>
           </div>
 

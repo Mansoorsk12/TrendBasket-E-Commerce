@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { formatINR } from '../utils/currency';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -230,7 +231,7 @@ export default function Profile() {
                   <div key={order.id} className="order-card">
                     <div className="order-card-top">
                       <span>Order #{order.id}</span>
-                      <span className="tabular-nums">${Number(order.total).toFixed(2)}</span>
+                      <span className="tabular-nums">{formatINR(order.total)}</span>
                     </div>
                     <div className="order-card-meta">
                       {order.status} &middot;{' '}
@@ -243,7 +244,7 @@ export default function Profile() {
                     <ul className="order-items-summary">
                       {order.items.map((item) => (
                         <li key={`${order.id}-${item.id}`} className="tabular-nums">
-                          {item.quantity} x {item.name} (${(item.price * item.quantity).toFixed(2)})
+                          {item.quantity} x {item.name} ({formatINR(item.price * item.quantity)})
                         </li>
                       ))}
                     </ul>

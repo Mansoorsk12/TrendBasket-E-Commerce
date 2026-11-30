@@ -4,6 +4,7 @@ import ProductVisual from '../components/ProductVisual';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { fetchProductById } from '../services/productService';
+import { formatINR } from '../utils/currency';
 
 export default function ProductDetails() {
   const { id } = useParams();
@@ -123,7 +124,7 @@ export default function ProductDetails() {
               {product.name}
             </h1>
 
-            <div className="pdp-price tabular-nums">${product.price.toFixed(2)}</div>
+            <div className="pdp-price tabular-nums">{formatINR(product.price)}</div>
 
             <p style={{ color: 'var(--color-text-muted)' }}>{product.description}</p>
 

@@ -35,7 +35,7 @@ export const PRODUCTS = [
     name: 'Studio Wireless Headphones',
     description:
       'Over-ear Bluetooth 5.3 headphones with active noise cancellation, soft memory-foam earcups, and 35-hour battery life.',
-    price: 129.99,
+    price: 10999,
     image: '/src/assets/images/product_wireless_headphones_1795959693036.jpg',
     visualType: 'headphones',
     category: 'Electronics',
@@ -48,7 +48,7 @@ export const PRODUCTS = [
     name: 'Pulse Smart Watch',
     description:
       'Lightweight aluminum fitness watch with crisp AMOLED display, heart-rate tracking, and 7-day battery endurance.',
-    price: 179.0,
+    price: 14999,
     image: '',
     visualType: 'smartwatch',
     category: 'Electronics',
@@ -61,7 +61,7 @@ export const PRODUCTS = [
     name: 'Acoustic Mini Bluetooth Speaker',
     description:
       'Portable fabric-wrapped speaker delivering balanced 360-degree sound with IPX6 splash resistance.',
-    price: 64.5,
+    price: 5499,
     image: '',
     visualType: 'speaker',
     category: 'Electronics',
@@ -74,7 +74,7 @@ export const PRODUCTS = [
     name: 'Compact Mechanical Keyboard',
     description:
       '75% wireless tactile keyboard with quiet switches, aluminum top plate, and USB-C fast charging.',
-    price: 98.0,
+    price: 8299,
     image: '',
     visualType: 'keyboard',
     category: 'Electronics',
@@ -87,7 +87,7 @@ export const PRODUCTS = [
     name: "Women's Structured Leather Handbag",
     description:
       'Full-grain navy and cognac leather satchel with detachable crossbody strap and organized interior pockets.',
-    price: 145.0,
+    price: 12299,
     image: '/src/assets/images/product_leather_handbag_1795959692846.jpg',
     visualType: 'handbag',
     category: 'Fashion',
@@ -100,7 +100,7 @@ export const PRODUCTS = [
     name: "Men's Essential Cotton T-Shirt",
     description:
       'Breathable 220gsm combed organic cotton crewneck tee with a tailored everyday fit.',
-    price: 28.0,
+    price: 2399,
     image: '',
     visualType: 'tshirt',
     category: 'Fashion',
@@ -113,7 +113,7 @@ export const PRODUCTS = [
     name: 'Casual Canvas Low Sneakers',
     description:
       'Cushioned everyday walking shoes crafted with durable organic canvas and vulcanized rubber soles.',
-    price: 74.0,
+    price: 6299,
     image: '',
     visualType: 'sneakers',
     category: 'Fashion',
@@ -126,7 +126,7 @@ export const PRODUCTS = [
     name: 'Relaxed Linen Button Shirt',
     description:
       'Airy long-sleeve European flax shirt designed for effortless layering across warm and mild seasons.',
-    price: 68.0,
+    price: 5799,
     image: '',
     visualType: 'shirt',
     category: 'Fashion',
@@ -139,7 +139,7 @@ export const PRODUCTS = [
     name: 'Nordic Classic Wristwatch',
     description:
       'Brushed stainless steel dress watch with sapphire glass, deep navy dial, and stitched leather strap.',
-    price: 159.0,
+    price: 13499,
     image: '/src/assets/images/product_classic_watch_1795959693990.jpg',
     visualType: 'watch',
     category: 'Accessories',
@@ -152,7 +152,7 @@ export const PRODUCTS = [
     name: 'Polarized Acetate Sunglasses',
     description:
       'Hand-finished tortoise acetate frames with UV400 polarized lenses and protective felt travel case.',
-    price: 54.0,
+    price: 4599,
     image: '',
     visualType: 'sunglasses',
     category: 'Accessories',
@@ -165,7 +165,7 @@ export const PRODUCTS = [
     name: 'Commuter Daypack Backpack',
     description:
       'Water-resistant 20L everyday backpack featuring a padded 16-inch laptop sleeve and quick-access front pocket.',
-    price: 82.0,
+    price: 6999,
     image: '',
     visualType: 'backpack',
     category: 'Accessories',
@@ -178,7 +178,7 @@ export const PRODUCTS = [
     name: 'Insulated Steel Water Bottle',
     description:
       'Double-wall vacuum-sealed 750ml bottle that keeps drinks cold for 24 hours or hot for 12 hours.',
-    price: 32.0,
+    price: 2699,
     image: '',
     visualType: 'bottle',
     category: 'Accessories',
@@ -191,7 +191,7 @@ export const PRODUCTS = [
     name: 'Ceramic Linen Table Lamp',
     description:
       'Matte stoneware base paired with a warm woven linen shade for soft, glare-free bedside or desk lighting.',
-    price: 89.0,
+    price: 7599,
     image: '/src/assets/images/product_table_lamp_1795959694368.jpg',
     visualType: 'lamp',
     category: 'Home & Living',
@@ -204,7 +204,7 @@ export const PRODUCTS = [
     name: 'Matte Gooseneck Pour Kettle',
     description:
       'Precision stainless steel kettle with balanced handle and built-in thermometer for manual coffee brewing.',
-    price: 58.0,
+    price: 4949,
     image: '',
     visualType: 'kettle',
     category: 'Home & Living',
@@ -217,7 +217,7 @@ export const PRODUCTS = [
     name: 'Woven Cotton Throw Blanket',
     description:
       'Soft herringbone-weave cotton throw in slate navy and oat stripes for sofas and reading chairs.',
-    price: 49.0,
+    price: 4199,
     image: '',
     visualType: 'blanket',
     category: 'Home & Living',
@@ -230,7 +230,7 @@ export const PRODUCTS = [
     name: 'Ultrasonic Ceramic Diffuser',
     description:
       'Whisper-quiet essential oil mist diffuser with matte porcelain cover and automatic 4-hour shutoff timer.',
-    price: 44.0,
+    price: 3749,
     image: '',
     visualType: 'diffuser',
     category: 'Home & Living',
@@ -243,7 +243,7 @@ export const PRODUCTS = [
     name: 'Lumina Botanical Facial Serum',
     description:
       'Lightweight hyaluronic and niacinamide serum in amber glass that hydrates and brightens daily skin texture.',
-    price: 42.0,
+    price: 3599,
     image: '/src/assets/images/product_botanical_serum_1795959695036.jpg',
     visualType: 'serum',
     category: 'Beauty',
@@ -256,7 +256,7 @@ export const PRODUCTS = [
     name: 'Daily Mineral Sunscreen SPF 50',
     description:
       'Non-greasy zinc oxide daily sun lotion that blends sheer without white cast on all skin tones.',
-    price: 29.0,
+    price: 2499,
     image: '',
     visualType: 'sunscreen',
     category: 'Beauty',
@@ -269,7 +269,7 @@ export const PRODUCTS = [
     name: 'Cedar & Bergamot Hand Cream',
     description:
       'Rich shea butter and botanical oil hand balm that absorbs quickly to soothe dry skin.',
-    price: 22.0,
+    price: 1899,
     image: '',
     visualType: 'cream',
     category: 'Beauty',
@@ -282,7 +282,7 @@ export const PRODUCTS = [
     name: 'Hydrating Peptide Lip Balm',
     description:
       'Nourishing squalane and peptide lip treatment with a smooth, natural satin finish.',
-    price: 16.0,
+    price: 1349,
     image: '',
     visualType: 'lipbalm',
     category: 'Beauty',

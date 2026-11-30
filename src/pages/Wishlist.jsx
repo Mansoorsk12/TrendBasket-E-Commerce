@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import { formatINR } from '../utils/currency';
 
 export default function Wishlist() {
   const { wishlistItems, wishlistCount, clearWishlist } = useWishlist();
@@ -74,7 +75,7 @@ export default function Wishlist() {
                 </span>
                 <span aria-hidden="true">&middot;</span>
                 <span>
-                  Total value: <strong>${totalSavedValue.toFixed(2)}</strong>
+                  Total value: <strong>{formatINR(totalSavedValue)}</strong>
                 </span>
               </div>
 

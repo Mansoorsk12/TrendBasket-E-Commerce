@@ -540,11 +540,11 @@ export function createApiApp(): Express {
       visualType: typeof item.visualType === 'string' ? item.visualType.slice(0, 40) : '',
     }));
 
-    const subtotal = Number(
-      items.reduce((sum, item) => sum + item.price * item.quantity, 0).toFixed(2)
+    const subtotal = Math.round(
+      items.reduce((sum, item) => sum + item.price * item.quantity, 0)
     );
-    const shipping = subtotal >= 75 || subtotal === 0 ? 0 : 6.99;
-    const total = Number((subtotal + shipping).toFixed(2));
+    const shipping = subtotal >= 1999 || subtotal === 0 ? 0 : 99;
+    const total = Math.round(subtotal + shipping);
 
     const newOrder: StoredOrder = {
       id: `SE-${Math.floor(100000 + Math.random() * 900000)}`,

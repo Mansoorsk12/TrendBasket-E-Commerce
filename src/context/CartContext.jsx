@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { createServerOrder, fetchServerOrders } from '../services/authService';
+import { calculateShippingINR } from '../utils/currency';
 import { getFromStorage, saveToStorage } from '../utils/storage';
 import { useAuth } from './AuthContext';
 
@@ -140,12 +141,12 @@ export function CartProvider({ children }) {
 
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
 
-  const cartSubtotal = Number(
-    cartItems.reduce((total, item) => total + item.price * item.quantity, 0).toFixed(2)
+  const cartSubtotal = Math.round(
+    cartItems.reduce((total, item) => total + item.price * item.quantity, 0)
   );
 
-  const shippingCost = cartSubtotal === 0 || cartSubtotal >= 75 ? 0 : 6.99;
-  const cartTotal = Number((cartSubtotal + shippingCost).toFixed(2));
+  const shippingCost = calculateShippingINR(cartSubtotal);
+  const cartTotal = Math.round(cartSubtotal + shippingCost);
 
   async function submitOrderItems({ items, subtotal, shipping, total, customerName, shippingAddress }) {
     let createdOrder = null;
@@ -214,10 +215,10 @@ export function CartProvider({ children }) {
     }
 
     const safeQuantity = Math.max(1, Math.floor(Number(quantity) || 1));
-    const unitPrice = Math.max(0, Number(product.price) || 0);
-    const subtotal = Number((unitPrice * safeQuantity).toFixed(2));
-    const shipping = subtotal === 0 || subtotal >= 75 ? 0 : 6.99;
-    const total = Number((subtotal + shipping).toFixed(2));
+    const unitPrice = Math.max(0, Math.round(Number(product.price) || 0));
+    const subtotal = Math.round(unitPrice * safeQuantity);
+    const shipping = calculateShippingINR(subtotal);
+    const total = Math.round(subtotal + shipping);
 
     const item = {
       id: product.id,

@@ -112,14 +112,14 @@ export default function Categories() {
 
       const price = Number(product.price) || 0;
       let matchesPrice = true;
-      if (priceRange === 'under-25') {
-        matchesPrice = price < 25;
-      } else if (priceRange === '25-100') {
-        matchesPrice = price >= 25 && price <= 100;
-      } else if (priceRange === '100-500') {
-        matchesPrice = price > 100 && price <= 500;
-      } else if (priceRange === 'over-500') {
-        matchesPrice = price > 500;
+      if (priceRange === 'under-2000') {
+        matchesPrice = price < 2000;
+      } else if (priceRange === '2000-10000') {
+        matchesPrice = price >= 2000 && price <= 10000;
+      } else if (priceRange === '10000-50000') {
+        matchesPrice = price > 10000 && price <= 50000;
+      } else if (priceRange === 'over-50000') {
+        matchesPrice = price > 50000;
       }
 
       const rating = Number(product.rating) || 0;
@@ -260,10 +260,10 @@ export default function Categories() {
                 onChange={(event) => setPriceRange(event.target.value)}
               >
                 <option value="all">All Prices</option>
-                <option value="under-25">Under $25</option>
-                <option value="25-100">$25 &ndash; $100</option>
-                <option value="100-500">$100 &ndash; $500</option>
-                <option value="over-500">$500 &amp; Above</option>
+                <option value="under-2000">Under &#8377;2,000</option>
+                <option value="2000-10000">&#8377;2,000 &ndash; &#8377;10,000</option>
+                <option value="10000-50000">&#8377;10,000 &ndash; &#8377;50,000</option>
+                <option value="over-50000">&#8377;50,000 &amp; Above</option>
               </select>
             </div>
 

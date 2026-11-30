@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import ProductVisual from '../components/ProductVisual';
 import { useCart } from '../context/CartContext';
 import { fetchAllProducts } from '../services/productService';
+import { formatINR } from '../utils/currency';
 
 export default function Orders() {
   const { orders, addToCart } = useCart();
@@ -157,7 +158,7 @@ export default function Orders() {
               </div>
               <div className="orders-stat">
                 <span className="orders-stat-label">Total Spent</span>
-                <span className="orders-stat-value tabular-nums">${totalSpent.toFixed(2)}</span>
+                <span className="orders-stat-value tabular-nums">{formatINR(totalSpent)}</span>
               </div>
             </div>
 
@@ -227,7 +228,7 @@ export default function Orders() {
                         <div className="order-detail-total-group">
                           <span className="order-status-text">{order.status || 'Order Confirmed'}</span>
                           <span className="order-detail-total tabular-nums">
-                            ${Number(order.total).toFixed(2)}
+                            {formatINR(order.total)}
                           </span>
                         </div>
                       </header>
@@ -255,13 +256,13 @@ export default function Orders() {
                                   {item.name}
                                 </Link>
                                 <div className="order-product-qty tabular-nums">
-                                  Qty: {item.quantity} &middot; ${Number(item.price).toFixed(2)} each
+                                  Qty: {item.quantity} &middot; {formatINR(item.price)} each
                                 </div>
                               </div>
 
                               <div className="order-product-right">
                                 <div className="order-product-subtotal tabular-nums">
-                                  ${lineTotal.toFixed(2)}
+                                  {formatINR(lineTotal)}
                                 </div>
                                 <div className="order-product-actions">
                                   <button
@@ -286,14 +287,14 @@ export default function Orders() {
                       </div>
 
                       <footer className="order-detail-footer tabular-nums">
-                        <span>Subtotal: ${Number(order.subtotal || 0).toFixed(2)}</span>
+                        <span>Subtotal: {formatINR(order.subtotal || 0)}</span>
                         <span>
                           Shipping:{' '}
                           {Number(order.shipping || 0) === 0
                             ? 'Free'
-                            : `$${Number(order.shipping).toFixed(2)}`}
+                            : formatINR(order.shipping)}
                         </span>
-                        <strong>Total Paid: ${Number(order.total || 0).toFixed(2)}</strong>
+                        <strong>Total Paid: {formatINR(order.total || 0)}</strong>
                       </footer>
                     </article>
                   );

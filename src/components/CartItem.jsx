@@ -1,9 +1,10 @@
 import { useCart } from '../context/CartContext';
+import { formatINR } from '../utils/currency';
 import ProductVisual from './ProductVisual';
 
 export default function CartItem({ item }) {
   const { increaseQuantity, decreaseQuantity, removeFromCart } = useCart();
-  const lineSubtotal = (item.price * item.quantity).toFixed(2);
+  const lineSubtotal = formatINR(item.price * item.quantity);
 
   return (
     <article className="cart-item">
@@ -21,7 +22,7 @@ export default function CartItem({ item }) {
         <span className="cart-item-category">{item.category}</span>
         <h3 className="cart-item-name">{item.name}</h3>
         <span className="cart-item-unit-price tabular-nums">
-          ${item.price.toFixed(2)} each
+          {formatINR(item.price)} each
         </span>
       </div>
 
@@ -47,7 +48,7 @@ export default function CartItem({ item }) {
           </button>
         </div>
 
-        <span className="cart-item-subtotal tabular-nums">${lineSubtotal}</span>
+        <span className="cart-item-subtotal tabular-nums">{lineSubtotal}</span>
 
         <button
           type="button"

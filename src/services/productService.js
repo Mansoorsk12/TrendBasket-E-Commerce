@@ -1,4 +1,5 @@
 import { CATEGORIES, PRODUCTS } from '../data/products';
+import { convertUsdToInr } from '../utils/currency';
 
 const DUMMYJSON_BASE_URL = 'https://dummyjson.com';
 
@@ -63,7 +64,7 @@ function mapDummyJsonProduct(item) {
     name: typeof item.title === 'string' ? item.title : 'Product',
     description: typeof item.description === 'string' ? item.description : '',
     brand: typeof item.brand === 'string' ? item.brand : '',
-    price: Number(Number(item.price || 0).toFixed(2)),
+    price: convertUsdToInr(item.price),
     image: rawImage,
     detailImage,
     visualType: VISUAL_FALLBACK_BY_KEYWORD[categorySlug] || 'backpack',

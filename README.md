@@ -13,20 +13,25 @@ TrendBasket is a clean, responsive e-commerce web application built with React, 
 ## Folder Structure
 
 ```text
-server.ts                 # Express server with JWT auth, scrypt hashing, and Vite integration
+api/
+  index.ts                # Vercel Serverless Function entry point exporting the Express API
+server/
+  app.ts                  # Shared Express API app (JWT auth, scrypt hashing, order endpoints)
+server.ts                 # Local Express + Vite dev/production server on port 3000
+vercel.json               # Vercel build settings, /api rewrite, and SPA fallback routing
 src/
-  components/             # Reusable UI components (Navbar, Footer, ProductCard, CartItem, etc.)
-  context/                # AuthContext and CartContext
+  components/             # Reusable UI components (Navbar, Footer, HeroCarousel, ProductCard, ThemeToggle, etc.)
+  context/                # AuthContext, CartContext, WishlistContext, and ThemeContext
   data/                   # Offline fallback catalog
-  pages/                  # Home, Categories, ProductDetails, Cart, Profile, Login, Signup, NotFound
+  pages/                  # Home, Categories, ProductDetails, Cart, Wishlist, Orders, Profile, Login, Signup, NotFound
   services/               # authService.js and productService.js (DummyJSON API)
-  styles/                 # global.css and components.css (plain CSS)
+  styles/                 # global.css and components.css (plain CSS with light/dark tokens)
   utils/                  # storage.js safe Local Storage helpers
   App.jsx                 # Route layout and Context providers
   main.jsx                # React root mount
 ```
 
-## Getting Started
+## Getting Started Locally
 
 1. Install dependencies:
    ```bash
@@ -41,3 +46,15 @@ src/
    npm run build
    npm start
    ```
+
+## Deploying to Vercel
+
+1. Push this repository to GitHub, GitLab, or Bitbucket and import it in [Vercel](https://vercel.com/new) (or run `vercel` via the Vercel CLI).
+2. Vercel reads `vercel.json` automatically:
+   - Builds the Vite frontend with `npm run build` into `dist/`
+   - Routes `/api/*` requests to the Express serverless handler in `api/index.ts`
+   - Rewrites client-side React Router paths to `/index.html`
+3. In **Vercel Project Settings → Environment Variables**, add:
+   - `JWT_SECRET`: a random string of at least 16 characters so authentication tokens remain valid across serverless invocations.
+4. Note on serverless storage: on Vercel, user and order JSON storage writes to `/tmp/trendbasket-data` (ephemeral across cold starts), while cart and wishlist items persist in the browser's `localStorage`.
+

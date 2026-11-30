@@ -292,18 +292,6 @@ export const PRODUCTS = [
     rating: 4.8,
     stock: 50,
     featured: false,
-  },
-  {
-  id: 21,
-  name: 'Apple iPhone 17 Pro - Cosmic Orange',
-  description:
-    'Apple iPhone 17 Pro with stunning Cosmic Orange finish, A19 Pro chip, advanced 48MP camera system, and premium performance.',
-  price: 127900,
-  image: '',
-  visualType: 'iphone',
-  category: 'Electronics',
-  rating: 4.9,
-  stock: 50,
-  featured: true,
-},
+  }
+
 ];

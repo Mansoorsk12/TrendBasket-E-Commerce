@@ -53,6 +53,21 @@ export default function Home() {
     };
   }, []);
 
+  const collectionTabs = useMemo(() => {
+    const tabs = [...QUICK_COLLECTIONS];
+    const existingLower = new Set(tabs.map((name) => name.toLowerCase()));
+    for (const product of allProducts) {
+      if (product.source === 'custom' && product.category) {
+        const lower = product.category.toLowerCase();
+        if (!existingLower.has(lower)) {
+          existingLower.add(lower);
+          tabs.push(product.category);
+        }
+      }
+    }
+    return tabs;
+  }, [allProducts]);
+
   const visibleProducts = useMemo(() => {
     if (activeCollection === 'All Featured') {
       return featuredProducts;
@@ -105,7 +120,7 @@ export default function Home() {
 
           <div className="home-collection-bar">
             <div className="home-collection-tabs" role="tablist" aria-label="Featured Collections">
-              {QUICK_COLLECTIONS.map((tabName) => (
+              {collectionTabs.map((tabName) => (
                 <button
                   key={tabName}
                   type="button"

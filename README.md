@@ -20,11 +20,11 @@ vercel.json               # Vercel build settings, /api rewrite, and SPA fallbac
 src/
   components/             # Reusable UI components (Navbar, Footer, HeroCarousel, ProductCard, ThemeToggle, etc.)
   context/                # AuthContext, CartContext, WishlistContext, and ThemeContext
-  data/                   # Offline fallback catalog
+  data/                   # customProducts.js (VS Code product catalog) & offline fallback products.js
   pages/                  # Home, Categories, ProductDetails, Cart, Wishlist, Orders, Profile, Login, Signup, NotFound
-  services/               # authService.js and productService.js (DummyJSON API)
+  services/               # authService.js and productService.js (merges customProducts + DummyJSON)
   styles/                 # global.css and components.css (plain CSS with light/dark tokens)
-  utils/                  # storage.js safe Local Storage helpers
+  utils/                  # currency.js (INR formatting) & storage.js safe Local Storage helpers
   App.jsx                 # Route layout and Context providers
   main.jsx                # React root mount
 ```

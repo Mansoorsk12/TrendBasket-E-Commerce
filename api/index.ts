@@ -44,7 +44,7 @@ export interface StoredUser {
 }
 
 export interface StoredOrderItem {
-  id: number;
+  id: number | string;
   name: string;
   price: number;
   quantity: number;
@@ -531,7 +531,10 @@ export function createApiApp(): Express {
     }
 
     const items: StoredOrderItem[] = rawItems.map((item: Record<string, unknown>) => ({
-      id: Number(item.id) || 0,
+      id:
+        typeof item.id === 'string' && item.id.trim()
+          ? item.id.trim().slice(0, 60)
+          : Number(item.id) || 0,
       name: typeof item.name === 'string' ? item.name.slice(0, 120) : 'Product',
       price: Math.max(0, Number(item.price) || 0),
       quantity: Math.max(1, Math.floor(Number(item.quantity) || 1)),

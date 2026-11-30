@@ -14,7 +14,12 @@ function normalizeCartItems(rawItems) {
     return [];
   }
   return rawItems
-    .filter((item) => item && typeof item.id === 'number' && typeof item.price === 'number')
+    .filter(
+      (item) =>
+        item &&
+        (typeof item.id === 'number' || (typeof item.id === 'string' && item.id.trim().length > 0)) &&
+        typeof item.price === 'number'
+    )
     .map((item) => ({
       ...item,
       quantity: Math.max(1, Math.floor(Number(item.quantity) || 1)),
@@ -78,7 +83,7 @@ export function CartProvider({ children }) {
     const safeQuantity = Math.max(1, Math.floor(Number(quantityToAdd) || 1));
 
     setCartItems((prevItems) => {
-      const existingIndex = prevItems.findIndex((item) => item.id === product.id);
+      const existingIndex = prevItems.findIndex((item) => String(item.id) === String(product.id));
       if (existingIndex !== -1) {
         const updated = [...prevItems];
         const currentItem = updated[existingIndex];
@@ -108,7 +113,7 @@ export function CartProvider({ children }) {
     const safeQuantity = Math.max(1, Math.floor(Number(newQuantity) || 1));
     setCartItems((prevItems) =>
       prevItems.map((item) =>
-        item.id === productId ? { ...item, quantity: safeQuantity } : item
+        String(item.id) === String(productId) ? { ...item, quantity: safeQuantity } : item
       )
     );
   }
@@ -116,7 +121,7 @@ export function CartProvider({ children }) {
   function increaseQuantity(productId) {
     setCartItems((prevItems) =>
       prevItems.map((item) =>
-        item.id === productId ? { ...item, quantity: item.quantity + 1 } : item
+        String(item.id) === String(productId) ? { ...item, quantity: item.quantity + 1 } : item
       )
     );
   }
@@ -124,7 +129,7 @@ export function CartProvider({ children }) {
   function decreaseQuantity(productId) {
     setCartItems((prevItems) =>
       prevItems.map((item) =>
-        item.id === productId
+        String(item.id) === String(productId)
           ? { ...item, quantity: Math.max(1, item.quantity - 1) }
           : item
       )
@@ -132,7 +137,7 @@ export function CartProvider({ children }) {
   }
 
   function removeFromCart(productId) {
-    setCartItems((prevItems) => prevItems.filter((item) => item.id !== productId));
+    setCartItems((prevItems) => prevItems.filter((item) => String(item.id) !== String(productId)));
   }
 
   function clearCart() {

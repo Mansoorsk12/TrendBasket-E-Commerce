@@ -1,3 +1,6 @@
+// Note: To add custom products in VS Code that always appear on the live storefront,
+// add them to `src/data/customProducts.js` (or append new items here with id > 20).
+
 export const CATEGORIES = [
   {
     name: 'Electronics',
